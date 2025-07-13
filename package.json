@@ -1,0 +1,32 @@
+{
+  "name": "nodejs-queue-app",
+  "version": "1.0.0",
+  "description": "A Node.js application that implements a queue system using AWS SQS.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "jest --config jest.config.js",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write src/**/*.js"
+  },
+  "dependencies": {
+    "@opentelemetry/auto-instrumentations-node": "^0.60.1",
+    "@opentelemetry/resources": "^2.0.1",
+    "@opentelemetry/sdk-node": "^0.202.0",
+    "@opentelemetry/semantic-conventions": "^1.34.0",
+    "express": "^5.1.0",
+    "redis": "^5.5.6",
+    "winston": "^3.17.0"
+  },
+  "author": "Umbert",
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@eslint/json": "^0.12.0",
+    "eslint": "^9.30.1",
+    "globals": "^16.3.0",
+    "jest": "^30.0.4",
+    "prettier": "^3.6.2",
+    "redis-mock": "^0.56.3",
+    "supertest": "^7.1.1"
+  }
+}

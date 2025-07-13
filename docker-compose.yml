@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  queue-service:
+    image: redis:8.0
+    container_name: queue-service
+    ports:
+      - "6380:6380"
+
+  reader-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./src:/usr/src/app/src
+    depends_on:
+      - queue-service
+    environment:
+      QUEUE_SERVICE_URL: "redis://@queue-service:6380"
+      INPUT_FILE: "./filesystem/input.txt"
+      OUTPUT_FILE: "./filesystem/output.txt"
+
+  writer-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./src:/usr/src/app/src
+    depends_on:
+      - queue-service
+    environment:
+      QUEUE_SERVICE_URL: "redis://@queue-service:6380"
+      INPUT_FILE: "./filesystem/input.txt"
+      OUTPUT_FILE: "./filesystem/output.txt"

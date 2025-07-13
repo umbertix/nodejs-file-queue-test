@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-queue-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nodejs-queue-app
+  template:
+    metadata:
+      labels:
+        app: nodejs-queue-app
+    spec:
+      containers:
+        - name: nodejs-queue-app
+          image: your-dockerhub-username/nodejs-queue-app:1.0.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodejs-queue-app
+spec:
+  type: ClusterIP
+  selector:
+    app: nodejs-queue-app
+  ports:
+    - protocol: TCP
+      port: 443
+      targetPort: 3000
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: nodejs-queue-app-hpa
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: nodejs-queue-app
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
